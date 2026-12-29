@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - TrainMyCat</title>
+    <meta name="description" content="Privacy Policy for the TrainMyCat mobile application. Learn how we handle your data, local storage, and AI interactions.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #52B7A2;
+            --primary-light: #9DE1D2;
+            --primary-dark: #3B8B7B;
+            --bg-gradient: linear-gradient(135deg, #F4FBF9 0%, #FFFFFF 100%);
+            --text-main: #2C3E3A;
+            --text-muted: #5C736F;
+            --surface: #FFFFFF;
+            --border: #E5F3F0;
+            --shadow: 0 10px 30px rgba(82, 183, 162, 0.06);
+            --radius-lg: 16px;
+            --radius-md: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header Style */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+            opacity: 0.4;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, var(--text-main) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-date {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Layout Grid */
+        .layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static !important;
+            }
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+        }
+
+        .toc-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item a {
+            display: block;
+            padding: 10px 14px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            border-left: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+
+        .toc-item a:hover {
+            color: var(--primary-dark);
+            border-left-color: var(--primary-light);
+            background: rgba(82, 183, 162, 0.03);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        /* Content Blocks */
+        .content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        section {
+            margin-bottom: 36px;
+            scroll-margin-top: 40px;
+        }
+
+        section:last-of-type {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 18px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        ul {
+            margin-bottom: 16px;
+            padding-left: 24px;
+            color: var(--text-muted);
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: rgba(82, 183, 162, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 24px;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding-top: 30px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- App branding header -->
+        <header>
+            <a href="#" class="logo">
+                <div class="logo-icon">🐾</div>
+                <span>TrainMyCat</span>
+            </a>
+            <div class="meta-date">Version 1.0</div>
+        </header>
+
+        <!-- Hero banner -->
+        <div class="hero">
+            <h1>Privacy Policy</h1>
+            <div class="meta-date">Last updated: June 3, 2026</div>
+        </div>
+
+        <!-- Layout container -->
+        <div class="layout">
+            
+            <!-- Table of contents sidebar -->
+            <aside class="sidebar">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li class="toc-item"><a href="#intro">Introduction</a></li>
+                    <li class="toc-item"><a href="#collect">Information We Collect</a></li>
+                    <li class="toc-item"><a href="#use">How We Use Information</a></li>
+                    <li class="toc-item"><a href="#storage">Data Storage & Security</a></li>
+                    <li class="toc-item"><a href="#third-party">Third-Party Services</a></li>
+                    <li class="toc-item"><a href="#rights">Your Rights & Choices</a></li>
+                    <li class="toc-item"><a href="#children">Children's Privacy</a></li>
+                    <li class="toc-item"><a href="#contact">Contact Us</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main policy content -->
+            <main class="content">
+                
+                <section id="intro">
+                    <h2>Introduction</h2>
+                    <p>Welcome to <strong>TrainMyCat</strong> ("we", "our", or "us"). We are committed to protecting your privacy and ensuring you have a positive experience while using our mobile application.</p>
+                    <p>This Privacy Policy explains how we collect, use, store, and protect information when you use the TrainMyCat mobile application. By using our application, you agree to the collection and use of information in accordance with this policy.</p>
+                </section>
+
+                <section id="collect">
+                    <h2>Information We Collect</h2>
+                    <p>We believe in data minimization. TrainMyCat is designed to store most of your data locally on your device. We collect the following types of information:</p>
+                    
+                    <div class="highlight-box">
+                        <p><strong>1. Local Pet & Training Data</strong></p>
+                        <ul>
+                            <li>Details about your cat (such as name, breed, age, and characteristics) that you enter during setup.</li>
+                            <li>Training logs, training history, notes, and milestones completed during your cat training sessions.</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>2. Artificial Intelligence Inputs</strong></p>
+                    <p>When you interact with our AI-powered training advisor, the text prompts or logs you send are temporarily processed to generate training advice. These requests are transmitted securely to the AI service provider.</p>
+                    
+                    <p><strong>3. App Usage & Analytics (Optional)</strong></p>
+                    <p>We may receive standard debug logs or crash reporting metrics from Google Play Services to help us troubleshoot errors and improve app stability. This data does not contain personally identifiable information.</p>
+                </section>
+
+                <section id="use">
+                    <h2>How We Use Information</h2>
+                    <p>We use the information we collect for the following specific purposes:</p>
+                    <ul>
+                        <li>To provide and maintain the core functionalities of the TrainMyCat application.</li>
+                        <li>To generate tailored cat training recommendations and answers to your questions using AI model integrations.</li>
+                        <li>To keep track of your local training progress and history.</li>
+                        <li>To monitor application performance, solve technical bugs, and release updates.</li>
+                    </ul>
+                </section>
+
+                <section id="storage">
+                    <h2>Data Storage & Security</h2>
+                    <p>The security of your data is paramount to us. Here is how your data is handled:</p>
+                    <ul>
+                        <li><strong>Local Database:</strong> All cat characteristics and training logs are saved strictly on your local device storage using a secure Room database. We do not store this pet profile details on our external servers.</li>
+                        <li><strong>AI Queries:</strong> Text inputs sent to the AI service are sent over encrypted HTTPS connections and are only used to fulfill your specific training query.</li>
+                        <li><strong>No Selling of Data:</strong> We do not sell, lease, or distribute your private information to third parties.</li>
+                    </ul>
+                </section>
+
+                <section id="third-party">
+                    <h2>Third-Party Services</h2>
+                    <p>We incorporate third-party SDKs and service providers to enhance app functionality:</p>
+                    <ul>
+                        <li><strong>Google Gemini API:</strong> We utilize Google's Gemini API to power the smart training recommendation system. Your inputs are handled in accordance with the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
+                        <li><strong>Google Play Services:</strong> Used to manage app delivery, licensing, and stability reporting.</li>
+                    </ul>
+                </section>
+
+                <section id="rights">
+                    <h2>Your Rights & Choices</h2>
+                    <p>Since your cat profiles and logs are stored locally on your device, you have complete control over your data:</p>
+                    <ul>
+                        <li><strong>Access & Modify:</strong> You can view, edit, or update your cat information directly in the application's interface at any time.</li>
+                        <li><strong>Data Deletion:</strong> You can completely erase all local data by uninstalling the application or by going to your Android device settings &gt; Apps &gt; TrainMyCat &gt; Clear Storage.</li>
+                    </ul>
+                </section>
+
+                <section id="children">
+                    <h2>Children's Privacy</h2>
+                    <p>TrainMyCat does not collect personal information from children under the age of 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately so we can take steps to remove it.</p>
+                </section>
+
+                <section id="contact">
+                    <h2>Contact Us</h2>
+                    <p>If you have any questions or suggestions about this Privacy Policy, do not hesitate to contact us:</p>
+                    <p><strong>Email:</strong> <a href="mailto:support@bdvets.com">support@bdvets.com</a></p>
+                </section>
+
+            </main>
+
+        </div>
+
+        <!-- Footer section -->
+        <footer>
+            <p>&copy; 2026 TrainMyCat. All rights reserved.</p>
+            <p>Developed and maintained by <a href="mailto:support@bdvets.com">BDVets</a>.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
